@@ -1,205 +1,83 @@
-# ☢️ HABIT TRACKER CLIENT — ENTER IF YOU DARE
+# Habit Tracker — Build Habits, Keep Streaks (Client)
 
-![BURN THE BRIDGES](https://img.shields.io/badge/DESTROY%20YOUR%20OLD%20SELF-WITH%20EVERY%20STREAK-black?style=for-the-badge&logo=skullcandy&logoColor=white)
+Create daily habits, mark them done, keep your streak alive, and see your progress in charts. Share habits publicly so others can browse them for ideas.
 
-> Rituals are NOT for the weak. Welcome to the arena where good intentions die and **relentless consistency** is forged in fire.
-> Track your habits? No. **Obliterate your old self, one brutal streak at a time.**
+**Live:** [habit-tracker-54432.web.app](https://habit-tracker-54432.web.app) · **Backend:** [habit-trackter-server](https://github.com/masumislambadsha/habit-trackter-server)
 
----
+| Home | Public habits |
+| --- | --- |
+| ![Habit Tracker home page](docs/screenshots/home.jpg) | ![Browse public habits with search, category filter and sorting](docs/screenshots/browse.jpg) |
 
-## 💣 WARNING: ONLY FOR THE DANGEROUSLY AMBITIOUS
+## The problem
 
-- Are you tired of mediocrity?
-- Is your comfort zone a prison cell?
-- Do you want a tracker, or do you want **war on your weaknesses**?
-- THIS IS THE APP THAT BREAKS YOU SO YOU CAN REBUILD.
+Most people drop a new habit within a few weeks because nothing shows them their progress. Habit Tracker makes the daily check-in one click, turns it into a visible streak and charts, and lets people learn from habits others have shared.
 
----
+## Features
 
-## 💥 Features – Gear Up For Battle
+- **Habits:** create, edit and delete habits with a title, description, image, category and reminder time
+- **Daily check-in:** mark a habit complete once per day, with a completion animation
+- **Streaks:** current and best streak, tracked on the analytics page
+- **Analytics:** line, bar, area and pie charts of completions, streaks and categories
+- **Public habits:** make a habit public, then browse everyone's public habits with search, category filter and sorting
+- **Categories:** Morning, Fitness, Study, Work, Evening, Health, Mindfulness, Creative
+- **Accounts:** Firebase Authentication with email/password and Google
+- **Dark and light mode**
 
-- **Create, Wipe, Orphan, Resurrect Habits:** Your old self won’t survive.
-- **UNBREAKABLE Streaks:** Each streak is a punch through the wall of your laziness. Miss a day? Feel the shame. Earn the glory.
-- **CRUEL Analytics:** Get graphs that don’t flatter you. Face your failures. Improve or perish.
-- **BROADSIDE Reminders:** Pushes, toasts, and notifications until you submit and conquer.
-- **PUBLIC HALL OF FAME/SHAME:** Make habits public. Face the world. Show your glory—or hide in the shadows.
-- **DARK & LIGHT MODES:** Choose your battlefield.
-- **FIREBASE VAULT:** Mission-critical authentication—nobody steals your kill count.
-- **ANIMATIONS / EXPLOSIONS:** Every accomplishment is a fireworks show for your dopamine.
-- **EGO-KILLING SOCIAL FEED:** Compete, compare, siphon motivation or fuel your rivalry.
-- **NO EXCUSES.** Zero mercy for missed days. Toasts, alerts, and stats that judge you.
+## Tech stack
 
----
+| Area | Technology |
+| --- | --- |
+| Framework | React 19 + TypeScript, Vite |
+| Routing | React Router 7 |
+| Styling | Tailwind CSS + DaisyUI |
+| Data | Axios (with a token-attaching instance) |
+| Auth | Firebase Authentication |
+| Charts | Recharts |
+| Animation | Lottie, Swiper |
+| Feedback | React Hot Toast, SweetAlert2 |
+| Dates | date-fns |
+| Hosting | Firebase Hosting |
 
-## ⚡ TECHNOLOGY STACK — BUILT TO ENDURE
-
-| Area         | Weaponry                                 |
-| ------------ | ---------------------------------------- |
-| Front-End    | React, Vite, Tailwind, Poppins           |
-| Animations   | Framer Motion, Lottie React, SweetAlert2 |
-| Backend/Auth | Firebase, Axios, Vercel                  |
-| Motivation   | React Hot Toast, Custom Contexts         |
-| Date Magic   | date-fns                                 |
-
----
-
-## 🏆 SCREENS—WHERE LEGENDS WIN, AND LOSERS VANISH
-
-_Have the guts to share your stats, or bear your shame elsewhere:_
-
-![STREAK DOMINATION](assets/screens/streak-animation.png)
-![DASHBOARD OF GLORY](assets/screens/dashboard-dark.png)
-![PUBLIC FEED OF CHAMPIONS AND CHUMPS](assets/screens/explore-feed.png)
-![SINS OF OMISSION: ANALYTICS](assets/screens/analytics.png)
-
----
-
-## 💀 QUICKSTART — NO HAND-HOLDING
+## Getting started
 
 ```bash
 git clone https://github.com/masumislambadsha/habit-trackter-client.git
 cd habit-trackter-client
 npm install
-npm run dev
+# create a .env file with the variables below
+npm run dev   # http://localhost:5173
 ```
 
-You’ll need your own Firebase set up (`src/config/firebase.js`). If you can’t figure that out, the battlefield isn’t for you.
+### Environment variables
 
----
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_URL` | API base URL (defaults to `https://habit-tracker-server-liart.vercel.app`) |
+| `VITE_APIKEY`, `VITE_AUTHDOMAIN`, `VITE_PROJECTID`, `VITE_STORAGEBUCKET`, `VITE_MESSAGINGSENDERID`, `VITE_APPID` | Firebase web app config |
 
-# 💣 Full Expanded Folder Structure: Habit Tracker Client
+## Routes
+
+| Area | Routes |
+| --- | --- |
+| Public | `/`, `/browse`, `/habit/:id`, `/about-us`, `/blogs`, `/contact`, `/helps`, `/privacy-policy`, `/terms-and-conditions`, `/login`, `/register` |
+| Dashboard (signed in) | `/dashboard`, `/dashboard/add-habit`, `/dashboard/my-habits`, `/dashboard/analytics`, `/dashboard/profile`, `/dashboard/update-habit/:id` |
+
+## Project structure
 
 ```
-HABIT-TRACKER-CLIENT
-├── .firebase/
-├── dist/
-├── node_modules/
-├── public/
-│   ├── favicon.svg
-│   ├── FooterImg.jpg
-│   └── vite.svg
-├── src/
-│   ├── assets/
-│   │   ├── complete-animation.json
-│   │   ├── FooterImg.jpg
-│   │   └── react.svg
-│   ├── components/
-│   │   ├── ExtraSectionOne.jsx
-│   │   ├── ExtraSectionTwo.jsx
-│   │   ├── FeaturedHabits.jsx
-│   │   ├── Footer.jsx
-│   │   ├── HabitCard.jsx
-│   │   ├── HeroBanner.jsx
-│   │   ├── LoadingSpinner.jsx
-│   │   ├── Navbar.jsx
-│   │   └── WhyBuildHabits.jsx
-│   ├── config/
-│   │   └── firebase.js
-│   ├── context/
-│   │   ├── AuthContext.jsx
-│   │   ├── AuthProvider.jsx
-│   │   ├── ThemeProvider.jsx
-│   ├── layout/
-│   │   └── Layout.jsx
-│   ├── pages/
-│   │   ├── AddHabit.jsx
-│   │   ├── Analytics.jsx
-│   │   ├── Explore.jsx
-│   │   ├── HabitDetails.jsx
-│   │   ├── Home.jsx
-│   │   ├── Login.jsx
-│   │   ├── MyHabits.jsx
-│   │   ├── NotFound.jsx
-│   │   ├── Register.jsx
-│   │   └── UpdateHabit.jsx
-│   ├── routes/
-│   │   ├── PrivateRoute.jsx
-│   │   └── Routes.jsx
-│   ├── utils/
-│   │   ├── Api.jsx
-│   │   └── Axios.jsx
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── .env
-├── .firebaserc
-├── .gitignore
-├── eslint.config.js
-├── firebase.json
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-├── tailwind.config.js
-└── vite.config.js
+src/
+├── components/   # Navbar, Footer, HeroBanner, HabitCard, FeaturedHabits, DashboardLayout, ...
+├── config/       # Firebase init (reads VITE_ env vars)
+├── context/      # Auth and theme providers
+├── layout/
+├── pages/        # Home, Explore, HabitDetails, AddHabit, UpdateHabit, MyHabits, Analytics, Profile, ...
+├── routes/       # Routes + private route guard
+├── types/
+└── utils/        # Axios instances
 ```
 
-### src/ subfolder tree:
+## Contact
 
-- `src/assets/`
-- `src/components/`
-- `src/config/`
-- `src/context/`
-- `src/layout/`
-- `src/pages/`
-- `src/routes/`
-- `src/utils/`
-
-> All core app logic, components, page routes, config, and utilities are organized under `src/`.
-
----
-
-## ☠️ PHILOSOPHY: SURVIVE. EVOLVE. REPEAT.
-
-- **No compliments. Just cold, honest feedback.**
-- **Minimal mercy. Maximal results.**
-- **Brutal accountability. In-your-face motivation.**
-- **If you aren’t improving, you’re rotting.**
-
----
-
-## 🚨 CONTRIBUTIONS — GLORY OR RUIN
-
-Patches from code gladiators only.
-
-- Fork
-- Branch
-- Commit your legacy
-- PR — If it survives review, it lives; if not, back to training.
-
-Leave pull requests better than you found them. Half-measures are discarded without regret.
-
----
-
-## ⚔️ CONTACT
 - GitHub: [masumislambadsha](https://github.com/masumislambadsha)
-
-- Facebook: [@masum.badsha.420](https://facebook.com/masum.badsha.420/)
-
-- Email: [nkfhhdndjdh@email.com](mailto:nkfhhdndjdh@email.com)
----
-
-> “Success is the sum of small efforts, repeated day in and day out.” – Robert Collier
-
----
-
-<div align="center">
-    <strong>⭐ If you like this project, give it a star! ⭐</strong>
-</div>
-
----
-
-## 🏴‍☠️ LICENSE
-
-MIT. Do whatever you want—except lose.
-
----
-
-## FINAL WORD
-
-### _“Each day you build or destroy yourself. Start the streak. Don’t break it. Or be forgotten.”_
-
-> The world remembers the undefeated. Move fast, break bad habits, and conquer—one streak at a time.
-
----
+- LinkedIn: [Masum Islam Badsha](https://www.linkedin.com/in/masum-islam-badsha/)
+- Email: [mohammadbadsha468@gmail.com](mailto:mohammadbadsha468@gmail.com)
